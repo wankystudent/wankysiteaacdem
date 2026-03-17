@@ -1,0 +1,15 @@
+[
+  { "full_name": "Bertony Pompee", "email": "bertonypompee@wankyacademy.com", "student_code": "WA-INF-2025-0001", "pin": "0001", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Bonhomme Semexant", "email": "bonhommesemexant@wankyacademy.com", "student_code": "WA-INF-2025-0002", "pin": "0002", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Cherline Dieudone", "email": "cherlinedieudone@wankyacademy.com", "student_code": "WA-INF-2025-0003", "pin": "0003", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Darenky Ciceus", "email": "darenkyciceus@wankyacademy.com", "student_code": "WA-INF-2025-0004", "pin": "0004", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Emirlens Lliome Est", "email": "emirlenslliomeest@wankyacademy.com", "student_code": "WA-INF-2025-0005", "pin": "0005", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Germinal Wichiglaine", "email": "germinalwichiglaine@wankyacademy.com", "student_code": "WA-INF-2025-0006", "pin": "0006", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Jude Lormestoire", "email": "judelormestoire@wankyacademy.com", "student_code": "WA-INF-2025-0007", "pin": "0007", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Kerline Dieudone", "email": "kerlinedieudone@wankyacademy.com", "student_code": "WA-INF-2025-0008", "pin": "0008", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Nahima Dieudonne", "email": "nahimadiedonne@wankyacademy.com", "student_code": "WA-INF-2025-0009", "pin": "0009", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Philippe Ciceus", "email": "philippipeciceus@wankyacademy.com", "student_code": "WA-INF-2025-0010", "pin": "0010", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Sophanie Altidor", "email": "sophaniealtidor@wankyacademy.com", "student_code": "WA-INF-2025-0011", "pin": "0011", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Tinor Jesulien", "email": "tinorjesulien@wankyacademy.com", "student_code": "WA-INF-2025-0012", "pin": "0012", "role": "student", "course_code": "INF-001" },
+  { "full_name": "Evelyne Dormeus", "email": "evelynedormeus@wankyacademy.com", "student_code": "WA-INF-2025-0013", "pin": "0013", "role": "student", "course_code": "INF-001" }
+]

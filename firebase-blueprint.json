@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Student or Admin user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "full_name": { "type": "string", "description": "User's full name" },
+        "role": { "type": "string", "enum": ["student", "professor", "admin"], "description": "User role" },
+        "student_code": { "type": "string", "description": "Unique student identifier (e.g. WA-INF-2025-0001)" },
+        "pin": { "type": "string", "description": "4-digit PIN for code-based login" },
+        "course_code": { "type": "string", "description": "Course identifier (e.g. INF-001)" },
+        "avatar_url": { "type": "string", "description": "URL to user's avatar image" },
+        "created_at": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "email", "full_name", "role"]
+    }
+  },
+  "firestore": {
+    "users/{uid}": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    }
+  }
+}

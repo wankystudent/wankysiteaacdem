@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid}
+    // Fields:
+    //   - uid: string (required) - Firebase Auth UID
+    //   - email: string (required) - User email
+    //   - full_name: string (required) - User's full name
+    //   - role: string (required) - enum: ["student", "professor", "admin"]
+    //   - student_code: string (optional) - Unique student identifier
+    //   - pin: string (optional) - 4-digit PIN
+    //   - course_code: string (optional) - Course identifier
+    //   - avatar_url: string (optional) - URL to avatar
+    //   - created_at: timestamp (optional) - Creation timestamp
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'professor' ||
+         (request.auth.token.email == "estudiamedtech@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Domain Validators
+    function isValidUser(data) {
+      return hasRequiredFields(['uid', 'email', 'full_name', 'role']) &&
+             data.uid is string &&
+             data.email is string && isValidEmail(data.email) &&
+             data.full_name is string && data.full_name.size() < 100 &&
+             data.role in ['student', 'professor', 'admin'] &&
+             (!('student_code' in data) || (data.student_code is string && data.student_code.size() < 50)) &&
+             (!('pin' in data) || (data.pin is string && data.pin.size() == 4)) &&
+             (!('course_code' in data) || (data.course_code is string && data.course_code.size() < 20)) &&
+             (!('avatar_url' in data) || (data.avatar_url is string && data.avatar_url.size() < 500));
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && (isOwner(uid) || isAdmin());
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && (isOwner(uid) || isAdmin()) && 
+                    request.resource.data.role == resource.data.role; // Prevent self-promotion
+    }
+
+    match /certificates/{certId} {
+      allow read: if true; // Publicly verifiable
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
